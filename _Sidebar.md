@@ -1,2 +1,3 @@
 [[home]]
 [[Visão geral]]
+[[Arquitetura]]
