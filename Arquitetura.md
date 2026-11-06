@@ -39,7 +39,7 @@ Para facilitar o desenvolvimento e a manutenção, o SQLReport Framework será o
 
 A estrutura planejada será a seguinte:
 
-```text
+```
 SQLReport/
 ├── config/
 │   ├── database.php
