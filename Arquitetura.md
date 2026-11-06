@@ -38,56 +38,56 @@ Para facilitar o desenvolvimento e a manutenção, o SQLReport Framework será o
 
 A estrutura planejada será a seguinte:
 SQLReport/
-│
-├── config/
-│   ├── database.php
-│   └── reports.php
-│
-├── src/
-│   ├── Database/
-│   │   └── Connection.php
-│   │
-│   ├── Report/
-│   │   ├── ReportManager.php
-│   │   ├── ReportConfig.php
-│   │   └── ReportGenerator.php
-│   │
-│   ├── Query/
-│   │   ├── QueryBuilder.php
-│   │   └── QueryExecutor.php
-│   │
-│   ├── Filter/
-│   │   └── FilterManager.php
-│   │
-│   ├── Sorting/
-│   │   └── SortingManager.php
-│   │
-│   ├── Pagination/
-│   │   └── PaginationManager.php
-│   │
-│   ├── Summary/
-│   │   └── SummaryManager.php
-│   │
-│   ├── Export/
-│   │   └── CsvExporter.php
-│   │
-│   ├── Table/
-│   │   └── HtmlTable.php
-│   │
-│   ├── Formatting/
-│   │   └── DataFormatter.php
-│   │
-│   └── Exception/
-│       └── ReportException.php
-│
-├── public/
-│   ├── index.php
-│   └── assets/
-│
-├── database/
-│   └── database.sql
-│
-└── vendor/
+|
+|-- config/
+|   |-- database.php
+|   `-- reports.php
+|
+|-- src/
+|   |-- Database/
+|   |   `-- Connection.php
+|   |
+|   |-- Report/
+|   |   |-- ReportManager.php
+|   |   |-- ReportConfig.php
+|   |   `-- ReportGenerator.php
+|   |
+|   |-- Query/
+|   |   |-- QueryBuilder.php
+|   |   `-- QueryExecutor.php
+|   |
+|   |-- Filter/
+|   |   `-- FilterManager.php
+|   |
+|   |-- Sorting/
+|   |   `-- SortingManager.php
+|   |
+|   |-- Pagination/
+|   |   `-- PaginationManager.php
+|   |
+|   |-- Summary/
+|   |   `-- SummaryManager.php
+|   |
+|   |-- Export/
+|   |   `-- CsvExporter.php
+|   |
+|   |-- Table/
+|   |   `-- HtmlTable.php
+|   |
+|   |-- Formatting/
+|   |   `-- DataFormatter.php
+|   |
+|   `-- Exception/
+|       `-- ReportException.php
+|
+|-- public/
+|   |-- index.php
+|   `-- assets/
+|
+|-- database/
+|   `-- database.sql
+|
+`-- vendor/
 Responsabilidade de cada pasta
 
 config: armazenará as configurações gerais do framework, incluindo os dados de conexão com o MySQL e as configurações dos relatórios.
