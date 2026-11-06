@@ -115,7 +115,7 @@ Exception: reunirá as classes utilizadas para tratar erros e falhas durante a e
 
 public: conterá o arquivo principal de acesso ao sistema e os arquivos utilizados na apresentação da interface.
 
-database: armazenará os arquivos SQL necessários para preparar o banco de dados.
+- 'database': armazenará os arquivos SQL necessários para preparar o banco de dados.
 
 vendor: armazenará as dependências externas utilizadas pelo projeto, normalmente gerenciadas pelo Composer.
 
