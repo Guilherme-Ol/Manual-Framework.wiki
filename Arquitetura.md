@@ -36,58 +36,52 @@ As operações serão divididas conforme suas funções. A conexão com o banco 
 
 Para facilitar o desenvolvimento e a manutenção, o SQLReport Framework será organizado em pastas e arquivos, separando as configurações, as funcionalidades principais, a apresentação e os recursos necessários para o funcionamento do sistema.
 
+
 A estrutura planejada será a seguinte:
+
+```text
 SQLReport/
-|
-|-- config/
-|   |-- database.php
-|   `-- reports.php
-|
-|-- src/
-|   |-- Database/
-|   |   `-- Connection.php
-|   |
-|   |-- Report/
-|   |   |-- ReportManager.php
-|   |   |-- ReportConfig.php
-|   |   `-- ReportGenerator.php
-|   |
-|   |-- Query/
-|   |   |-- QueryBuilder.php
-|   |   `-- QueryExecutor.php
-|   |
-|   |-- Filter/
-|   |   `-- FilterManager.php
-|   |
-|   |-- Sorting/
-|   |   `-- SortingManager.php
-|   |
-|   |-- Pagination/
-|   |   `-- PaginationManager.php
-|   |
-|   |-- Summary/
-|   |   `-- SummaryManager.php
-|   |
-|   |-- Export/
-|   |   `-- CsvExporter.php
-|   |
-|   |-- Table/
-|   |   `-- HtmlTable.php
-|   |
-|   |-- Formatting/
-|   |   `-- DataFormatter.php
-|   |
-|   `-- Exception/
-|       `-- ReportException.php
-|
-|-- public/
-|   |-- index.php
-|   `-- assets/
-|
-|-- database/
-|   `-- database.sql
-|
-`-- vendor/
+├── config/
+│   ├── database.php
+│   └── reports.php
+│
+├── src/
+│   ├── Database/
+│   │   └── Connection.php
+│   ├── Report/
+│   │   ├── ReportManager.php
+│   │   ├── ReportConfig.php
+│   │   └── ReportGenerator.php
+│   ├── Query/
+│   │   ├── QueryBuilder.php
+│   │   └── QueryExecutor.php
+│   ├── Filter/
+│   │   └── FilterManager.php
+│   ├── Sorting/
+│   │   └── SortingManager.php
+│   ├── Pagination/
+│   │   └── PaginationManager.php
+│   ├── Summary/
+│   │   └── SummaryManager.php
+│   ├── Export/
+│   │   └── CsvExporter.php
+│   ├── Table/
+│   │   └── HtmlTable.php
+│   ├── Formatting/
+│   │   └── DataFormatter.php
+│   └── Exception/
+│       └── ReportException.php
+│
+├── public/
+│   ├── index.php
+│   └── assets/
+│
+├── database/
+│   └── database.sql
+│
+└── vendor/
+
+
 Responsabilidade de cada pasta
 
 config: armazenará as configurações gerais do framework, incluindo os dados de conexão com o MySQL e as configurações dos relatórios.
