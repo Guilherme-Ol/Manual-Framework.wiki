@@ -1,6 +1,6 @@
-1 - Visão Geral 
+# 1 - Visão Geral 
 
-1.1 - O que é o SQLReport Framework? 
+## 1.1 - O que é o SQLReport Framework? 
 
 O SQLReport Framework é um framework desenvolvido em PHP que tem como objetivo automatizar a geração de relatórios a partir de consultas SQL executadas em bancos de dados MySQL. 
 
@@ -8,7 +8,7 @@ Sua principal finalidade é facilitar o trabalho dos desenvolvedores, oferecendo
 
 O framework utiliza PHP para executar a lógica de programação, MySQL para armazenar os dados, PDO para estabelecer a conexão com o banco de dados e SQL para realizar as consultas. Os resultados podem ser apresentados em tabelas HTML e exportados para arquivos CSV 
 
-1.2 - Qual problema o framework resolve? 
+## 1.2 - Qual problema o framework resolve? 
 
 Em muitos sistemas, criar relatórios exige escrever códigos específicos para conectar ao banco de dados, executar consultas SQL, organizar os resultados, apresentar tabelas e permitir a exportação das informações. 
 
@@ -18,7 +18,7 @@ O SQLReport Framework busca resolver esse problema centralizando a lógica de ge
 
 Exemplo: imagine que um sistema precise gerar relatórios de vendas, clientes e produtos. Em vez de criar toda a estrutura de cada relatório do zero, o desenvolvedor poderá reutilizar os componentes do SQLReport Framework e modificar apenas as configurações necessárias para cada consulta. 
 
-1.3 - Quais são as principais tecnologias utilizadas? 
+## 1.3 - Quais são as principais tecnologias utilizadas? 
 
 O framework utiliza as seguintes tecnologias: 
 
@@ -34,13 +34,13 @@ O framework utiliza as seguintes tecnologias:
 
     CSV: formato utilizado para exportar os resultados dos relatórios. 
 
-1.4 - Quais são as principais funcionalidades? 
+## 1.4 - Quais são as principais funcionalidades? 
 
 O SQLReport Framework tem como objetivo disponibilizar funcionalidades como configuração de relatórios execução de consultas SQL aplicação de filtros, ordenação de resultados, paginação, apresentação de tabelas HTML, operações de resumo e exportação de dados para CSV. 
 
 Esses recursos buscam tornar a criação de relatórios mais simples, organizada e padronizada. 
 
-1.5 - O que é necessário saber antes de utilizar o framework? 
+## 1.5 - O que é necessário saber antes de utilizar o framework? 
 
 Para utilizar o SQLReport Framework, recomenda-se possuir conhecimentos básicos de: 
 
@@ -56,7 +56,7 @@ Para utilizar o SQLReport Framework, recomenda-se possuir conhecimentos básicos
 
 Também é necessário possuir um ambiente de desenvolvimento com PHP instalado e acesso a um banco de dados MySQL configurado. 
 
-1.6 - Quais são os benefícios esperados? 
+## 1.6 - Quais são os benefícios esperados? 
 
 Com o desenvolvimento do SQLReport Framework, espera-se reduzir a duplicação de código, agilizar a criação de novos relatórios, padronizar a apresentação das informações e facilitar a manutenção do sistema. 
 
