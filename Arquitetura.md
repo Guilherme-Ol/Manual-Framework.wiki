@@ -120,36 +120,19 @@ vendor: armazenará as dependências externas utilizadas pelo projeto, normalmen
 
 O funcionamento do SQLReport Framework seguirá uma sequência de etapas, desde a configuração do relatório até o processamento e a apresentação dos resultados.
 
-       Configuração do relatório
-                  |
-                  v
-       Gerenciamento do relatório
-                  |
-                  v
-       Construção da consulta SQL
-                  |
-                  v
-        Conexão com o MySQL
-              (PDO)
-                  |
-                  v
-         Execução da consulta
-                  |
-                  v
-       Processamento dos resultados
-                  |
-                  v
-        Filtros e ordenação
-                  |
-                  v
-             Paginação
-                  |
-                  v
-        Dados prontos para saída
-             /          \
-            v            v
-     Apresentação     Exportação
-        HTML             CSV
+```mermaid
+flowchart TD
+    A[Configuração do relatório] --> B[Gerenciamento do relatório]
+    B --> C[Construção da consulta SQL]
+    C --> D[Conexão com MySQL usando PDO]
+    D --> E[Execução da consulta]
+    E --> F[Processamento dos resultados]
+    F --> G[Filtros e ordenação]
+    G --> H[Paginação]
+    H --> I{Dados prontos para saída}
+    I --> J[Apresentação HTML]
+    I --> K[Exportação CSV]
+```
 
 Cada etapa terá uma responsabilidade dentro do processo. Primeiro, o relatório será configurado. Em seguida, o framework preparará a consulta e utilizará o PDO para executá-la no banco de dados.
 
