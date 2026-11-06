@@ -11,7 +11,8 @@ Após a execução das consultas, os resultados são processados pelo framework,
 Analogia do funcionamento
 
 O SQLReport Framework funciona como uma empresa especializada na produção de relatórios. Primeiro, o cliente informa qual relatório deseja. Em seguida, o setor responsável busca as informações no banco de dados, outro organiza e processa os dados e, por fim, o setor de apresentação entrega o resultado em uma tabela ou em um arquivo CSV. Cada setor possui uma função específica, mas todos trabalham juntos para produzir o relatório.
-2.2 - Qual padrão de arquitetura será utilizado?
+
+## 2.2 - Qual padrão de arquitetura será utilizado?
 
 O SQLReport Framework utilizará uma arquitetura modular, baseada na separação de responsabilidades. Essa abordagem divide o sistema em módulos independentes, cada um responsável por uma funcionalidade específica.
 
@@ -19,7 +20,7 @@ Essa organização permite separar a conexão com o banco de dados, a configura�
 
 Com essa divisão, as funcionalidades poderão ser desenvolvidas, modificadas e atualizadas separadamente, sem a necessidade de alterar toda a estrutura do framework.
 
-2.3 - Quais são os principais conceitos da arquitetura?
+## 2.3 - Quais são os principais conceitos da arquitetura?
 
 A arquitetura do SQLReport Framework será baseada em três conceitos principais:
 
@@ -35,7 +36,7 @@ A mesma estrutura interna será utilizada para gerar diferentes relatórios. Cad
 
 As operações serão divididas conforme suas funções. A conexão com o banco de dados, a execução das consultas, a aplicação dos filtros, a organização dos resultados e a exportação dos arquivos ficarão em partes distintas do projeto.
 
-2.4 - Como o projeto será organizado?
+## 2.4 - Como o projeto será organizado?
 
 Para facilitar o desenvolvimento e a manutenção, o SQLReport Framework será organizado em pastas e arquivos, separando as configurações, as funcionalidades principais, a apresentação e os recursos necessários para o funcionamento do sistema.
 
@@ -87,39 +88,39 @@ SQLReport/
 
 Responsabilidade de cada pasta
 
-config: armazenará as configurações gerais do framework, incluindo os dados de conexão com o MySQL e as configurações dos relatórios.
+- config: armazenará as configurações gerais do framework, incluindo os dados de conexão com o MySQL e as configurações dos relatórios.
 
-src: conterá a lógica principal do framework, dividida em módulos.
+- src: conterá a lógica principal do framework, dividida em módulos.
 
-Database: será responsável por estabelecer e gerenciar a conexão com o banco de dados utilizando PDO.
+- Database: será responsável por estabelecer e gerenciar a conexão com o banco de dados utilizando PDO.
 
-Report: ficará responsável pelo gerenciamento, configuração e geração dos relatórios.
+- Report: ficará responsável pelo gerenciamento, configuração e geração dos relatórios.
 
-Query: será responsável pela construção e execução das consultas SQL.
+- Query: será responsável pela construção e execução das consultas SQL.
 
-Filter: reunirá as funcionalidades de aplicação dos filtros nos dados consultados.
+- Filter: reunirá as funcionalidades de aplicação dos filtros nos dados consultados.
 
-Sorting: ficará responsável pela ordenação dos resultados por colunas permitidas.
+- Sorting: ficará responsável pela ordenação dos resultados por colunas permitidas.
 
-Pagination: controlará a divisão dos resultados em páginas.
+- Pagination: controlará a divisão dos resultados em páginas.
 
-Summary: ficará responsável pelas operações de resumo, como contagem, soma, média, maior e menor valor.
+- Summary: ficará responsável pelas operações de resumo, como contagem, soma, média, maior e menor valor.
 
-Export: realizará a exportação dos resultados para arquivos CSV.
+- Export: realizará a exportação dos resultados para arquivos CSV.
 
-Table: será responsável pela apresentação dos resultados em tabelas HTML.
+- Table: será responsável pela apresentação dos resultados em tabelas HTML.
 
-Formatting: realizará a formatação de números, datas e valores monetários.
+- Formatting: realizará a formatação de números, datas e valores monetários.
 
-Exception: reunirá as classes utilizadas para tratar erros e falhas durante a execução do framework.
+- Exception: reunirá as classes utilizadas para tratar erros e falhas durante a execução do framework.
 
-public: conterá o arquivo principal de acesso ao sistema e os arquivos utilizados na apresentação da interface.
+- public: conterá o arquivo principal de acesso ao sistema e os arquivos utilizados na apresentação da interface.
 
-- 'database': armazenará os arquivos SQL necessários para preparar o banco de dados.
+- database: armazenará os arquivos SQL necessários para preparar o banco de dados.
 
-vendor: armazenará as dependências externas utilizadas pelo projeto, normalmente gerenciadas pelo Composer.
+- vendor: armazenará as dependências externas utilizadas pelo projeto, normalmente gerenciadas pelo Composer.
 
-2.5 - Como os componentes se conectam?
+## 2.5 - Como os componentes se conectam?
 
 O funcionamento do SQLReport Framework seguirá uma sequência de etapas, desde a configuração do relatório até o processamento e a apresentação dos resultados.
 
