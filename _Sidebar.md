@@ -1,3 +1,3 @@
-[[home]]
+[[Home]]
 [[Visão geral]]
 [[Arquitetura]]
