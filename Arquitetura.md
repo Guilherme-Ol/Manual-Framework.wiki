@@ -80,7 +80,7 @@ SQLReport/
 │   └── database.sql
 │
 └── vendor/
-
+```
 
 Responsabilidade de cada pasta
 
