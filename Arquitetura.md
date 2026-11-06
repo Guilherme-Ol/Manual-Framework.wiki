@@ -1,6 +1,6 @@
-2 - Arquitetura do Framework
+# 2 - Arquitetura do Framework
 
-2.1 - Como o SQLReport Framework funciona?
+## 2.1 - Como o SQLReport Framework funciona?
 
 O SQLReport Framework funciona por meio da integração entre PHP, MySQL, PDO e SQL. Cada tecnologia possui uma função dentro do processo de geração dos relatórios.
 
@@ -8,6 +8,9 @@ O PHP é responsável por controlar o funcionamento do framework, receber as con
 
 Após a execução das consultas, os resultados são processados pelo framework, permitindo a aplicação de filtros, ordenações, paginação e cálculos de resumo. Por fim, os dados podem ser apresentados em tabelas HTML ou exportados para arquivos CSV.
 
+Analogia do funcionamento
+
+O SQLReport Framework funciona como uma empresa especializada na produção de relatórios. Primeiro, o cliente informa qual relatório deseja. Em seguida, o setor responsável busca as informações no banco de dados, outro organiza e processa os dados e, por fim, o setor de apresentação entrega o resultado em uma tabela ou em um arquivo CSV. Cada setor possui uma função específica, mas todos trabalham juntos para produzir o relatório.
 2.2 - Qual padrão de arquitetura será utilizado?
 
 O SQLReport Framework utilizará uma arquitetura modular, baseada na separação de responsabilidades. Essa abordagem divide o sistema em módulos independentes, cada um responsável por uma funcionalidade específica.
