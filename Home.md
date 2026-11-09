@@ -18,6 +18,6 @@ Sumário
 
     3 - Requisitos e Instalação -- Conheça os requisitos e os procedimentos necessários para preparar o ambiente. 
 
-    4 Tutorial prático -- Aprenda a configurar a conexão com o banco de dados e os relatórios. 
+    4 - Tutorial prático -- Aprenda a configurar a conexão com o banco de dados e os relatórios. 
 
     5 - Análise crítica -- Avalie o funcionamento do framework, identificando possíveis falhas, limitações e oportunidades de melhoria.
