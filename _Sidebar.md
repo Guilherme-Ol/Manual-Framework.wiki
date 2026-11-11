@@ -1,4 +1,4 @@
 - [[Home]]
-[[Visão geral]]
-[[Arquitetura]]
-[[Instalacao e Setup]] 
+- [[Visão geral]]
+- [[Arquitetura]]
+- [[Instalacao e Setup]] 
