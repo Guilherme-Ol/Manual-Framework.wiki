@@ -259,4 +259,4 @@ Ordenação, filtro, resumo, paginação e exportação para CSV já funcionam n
 
 ---
 
-[[voltar](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Home)](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Home)
+[[voltar]]
