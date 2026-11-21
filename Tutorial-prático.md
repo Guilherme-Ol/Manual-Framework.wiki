@@ -1,42 +1,4 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>4 - Tutorial prático</h1>
-<h2>Configurando a conexão com o banco de dados e os relatórios</h2>
-<p>Neste tutorial você vai ver o SQLReport Framework funcionando com os <strong>dados de exemplo do próprio projeto</strong>. Ao final, você terá:</p>
-<ol>
-<li>Preparado o banco de dados;</li>
-<li>Configurado a conexão com o MySQL;</li>
-<li>Entendido como um relatório é configurado (usando o relatório de <strong>Vendas</strong>);</li>
-<li>Testado filtros, ordenação, resumo e exportação para CSV;</li>
-<li>Criado o seu próprio relatório, sem escrever lógica nova.</li>
-</ol>
-<blockquote>
-<p><strong>Antes de começar:</strong> o ambiente precisa estar pronto conforme a seção <a href="https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o">Requisitos e Instalação</a>: XAMPP instalado, <strong>Apache</strong> e <strong>MySQL</strong> iniciados e o projeto dentro da pasta <code>htdocs</code>.</p>
-</blockquote>
-<hr>
-<h2>4.1 - Passo 1: preparar o banco de dados</h2>
-<p>O projeto traz um banco de exemplo no arquivo <code>database/database.sql</code>. Para importá-lo:</p>
-<ol>
-<li>Abra o phpMyAdmin: <code>http://localhost/phpmyadmin</code>;</li>
-<li>Clique na aba <strong>Importar</strong>;</li>
-<li>Em <strong>Escolher arquivo</strong>, selecione <code>database/database.sql</code>;</li>
-<li>Clique em <strong>Importar</strong> (no fim da página).</li>
-</ol>
-<p>Isso cria o banco <code>sqlreport</code> com três tabelas:</p>
-
-Tabela | Conteúdo | Registros
--- | -- | --
-clientes | Nome, e-mail, cidade, estado e data de cadastro | 10
-produtos | Nome, categoria e preço | 8
-pedidos | Cliente, produto, quantidade, data e situação (Pago, Pendente, Enviado, Cancelado) | 25
-
-
-<blockquote>
-<p><strong>Dica de ouro:</strong> para ver o detalhe técnico de um erro durante os testes, abra <code>public/index.php</code> e mude <code>const SQLREPORT_DEBUG = false;</code> para <code>true</code>. Depois dos testes, <strong>volte para <code>false</code></strong>, para não expor detalhes do sistema.</p>
-</blockquote>
-<hr>
-</body>
-</html># 4 - Tutorial prático
+# 4 - Tutorial prático
 
 ## Configurando a conexão com o banco de dados e os relatórios
 
@@ -48,7 +10,7 @@ Neste tutorial você vai ver o SQLReport Framework funcionando com os **dados de
 4. Testado filtros, ordenação, resumo e exportação para CSV;
 5. Criado o seu próprio relatório, sem escrever lógica nova.
 
-> **Antes de começar:** o ambiente precisa estar pronto conforme a seção [[Requisitos e Instalação](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o)](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o): XAMPP instalado, **Apache** e **MySQL** iniciados e o projeto dentro da pasta `htdocs`.
+> **Antes de começar:** o ambiente precisa estar pronto conforme a seção [Requisitos e Instalação](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o): XAMPP instalado, **Apache** e **MySQL** iniciados e o projeto dentro da pasta `htdocs`.
 
 ---
 
@@ -258,4 +220,4 @@ Ordenação, filtro, resumo, paginação e exportação para CSV já funcionam n
 
 ---
 
-[[voltar]]
+[voltar](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Home)
