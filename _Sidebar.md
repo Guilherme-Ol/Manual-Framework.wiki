@@ -1,6 +1,6 @@
 - [[Home]]
 - [[Visão geral]]
 - [[Arquitetura]]
-- [[Instalacao e Setup]] 
+- [[Requisitos e Instalação]] 
 - [[Tutorial prático]]
 - [[Análise crítica]]
