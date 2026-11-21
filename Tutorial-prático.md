@@ -35,7 +35,6 @@ pedidos | Cliente, produto, quantidade, data e situação (Pago, Pendente, Envia
 <p><strong>Dica de ouro:</strong> para ver o detalhe técnico de um erro durante os testes, abra <code>public/index.php</code> e mude <code>const SQLREPORT_DEBUG = false;</code> para <code>true</code>. Depois dos testes, <strong>volte para <code>false</code></strong>, para não expor detalhes do sistema.</p>
 </blockquote>
 <hr>
-<p><a href="https://github.com/Guilherme-Ol/Manual-Framework/wiki/Home">voltar</a></p></body></html><!--EndFragment-->
 </body>
 </html># 4 - Tutorial prático
 
