@@ -1,6 +1,48 @@
-# 4 - Tutorial prático
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>4 - Tutorial prático</h1>
+<p><em>Configurando a conexão com o banco de dados e os relatórios</em></p>
+<p>Neste tutorial você vai ver o SQLReport Framework funcionando com os <strong>dados de exemplo do próprio projeto</strong>. Ao final, você terá:</p>
+<ol>
+<li>Preparado o banco de dados;</li>
+<li>Configurado a conexão com o MySQL;</li>
+<li>Entendido como um relatório é configurado (usando o relatório de <strong>Vendas</strong>);</li>
+<li>Testado filtros, ordenação, resumo e exportação para CSV;</li>
+<li>Criado o seu próprio relatório, sem escrever lógica nova.</li>
+</ol>
+<blockquote>
+<p><strong>Antes de começar:</strong> o ambiente precisa estar pronto conforme a seção <a href="https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o">Requisitos e Instalação</a>: XAMPP instalado, <strong>Apache</strong> e <strong>MySQL</strong> iniciados e o projeto dentro da pasta <code>htdocs</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Observação:</strong> os caminhos de arquivos citados neste tutorial (<code>config/...</code>, <code>database/...</code>, <code>public/...</code>) são relativos à pasta <code>SQLReport</code> do projeto.</p>
+</blockquote>
+<hr>
+<h2>4.1 - Passo 1: preparar o banco de dados</h2>
+<p>O projeto traz um banco de exemplo no arquivo <code>database/database.sql</code>. Para importá-lo:</p>
+<ol>
+<li>Abra o phpMyAdmin: <code>http://localhost/phpmyadmin</code>;</li>
+<li>Clique na aba <strong>Importar</strong>;</li>
+<li>Em <strong>Escolher arquivo</strong>, selecione <code>database/database.sql</code>;</li>
+<li>Clique em <strong>Importar</strong> (no fim da página).</li>
+</ol>
+<p>Isso cria o banco <code>sqlreport</code> com três tabelas:</p>
 
-## Configurando a conexão com o banco de dados e os relatórios
+Tabela | Conteúdo | Registros
+-- | -- | --
+clientes | Nome, e-mail, cidade, estado e data de cadastro | 10
+produtos | Nome, categoria e preço | 8
+pedidos | Cliente, produto, quantidade, data e situação (Pago, Pendente, Enviado, Cancelado) | 25
+
+
+<blockquote>
+<p><strong>Dica de ouro:</strong> para ver o detalhe técnico de um erro durante os testes, abra <code>public/index.php</code> e mude <code>const SQLREPORT_DEBUG = false;</code> para <code>true</code>. Depois dos testes, <strong>volte para <code>false</code></strong>, para não expor detalhes do sistema.</p>
+</blockquote>
+<hr>
+<p>[[voltar | home]]</p></body></html><!--EndFragment-->
+</body>
+</html># 4 - Tutorial prático
+
+*Configurando a conexão com o banco de dados e os relatórios*
 
 Neste tutorial você vai ver o SQLReport Framework funcionando com os **dados de exemplo do próprio projeto**. Ao final, você terá:
 
@@ -10,7 +52,9 @@ Neste tutorial você vai ver o SQLReport Framework funcionando com os **dados de
 4. Testado filtros, ordenação, resumo e exportação para CSV;
 5. Criado o seu próprio relatório, sem escrever lógica nova.
 
-> **Antes de começar:** o ambiente precisa estar pronto conforme a seção [Requisitos e Instalação](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o): XAMPP instalado, **Apache** e **MySQL** iniciados e o projeto dentro da pasta `htdocs`.
+> **Antes de começar:** o ambiente precisa estar pronto conforme a seção [[Requisitos e Instalação](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o)](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o): XAMPP instalado, **Apache** e **MySQL** iniciados e o projeto dentro da pasta `htdocs`.
+
+> **Observação:** os caminhos de arquivos citados neste tutorial (`config/...`, `database/...`, `public/...`) são relativos à pasta `SQLReport` do projeto.
 
 ---
 
@@ -30,6 +74,8 @@ Isso cria o banco `sqlreport` com três tabelas:
 | `clientes` | Nome, e-mail, cidade, estado e data de cadastro | 10 |
 | `produtos` | Nome, categoria e preço | 8 |
 | `pedidos` | Cliente, produto, quantidade, data e situação (Pago, Pendente, Enviado, Cancelado) | 25 |
+
+> **Atenção:** o arquivo apaga e recria as tabelas `clientes`, `produtos` e `pedidos`, caso já existam. Não o importe em um banco com dados que você queira manter.
 
 > **Dica:** se preferir usar o terminal, execute `mysql -u root -p < database/database.sql`.
 
@@ -150,8 +196,8 @@ Agora experimente:
 1. **Ordenar:** clique no título **Total**. Clique de novo para inverter a ordem.
 2. **Filtro exato:** em **Status**, digite `Pago` e clique em **Filtrar**. O relatório passa a mostrar **15 registros**.
 3. **Combinar filtros:** além do status `Pago`, digite `Cascavel` em **Cidade**. Sobram **6 registros**, e o resumo é recalculado só para eles (soma do Total: **R$ 9.078,00**; média: **R$ 1.513,00**).
-4. **Intervalo de valores:** limpe os filtros e preencha **Total** de `1000` até `4000`. O resultado é de **8 registros**.
-5. **Período:** limpe os filtros e preencha **Data** de `01/11/2025` até `15/11/2025`. O resultado é de **9 registros**.
+4. **Intervalo de valores:** clique em **Limpar** e preencha **Total** de `1000` até `4000`. O resultado é de **8 registros**.
+5. **Período:** clique em **Limpar** e preencha **Data** de `01/11/2025` até `15/11/2025`. O resultado é de **9 registros**.
 6. **Exportar CSV:** com algum filtro ativo, clique em **Exportar CSV**. O arquivo baixado contém apenas os registros filtrados (não só a página atual) e abre no Excel com a acentuação correta.
 
 > A segurança está embutida: os filtros usam parâmetros do PDO e a ordenação só aceita colunas declaradas em `columns`. Digitar comandos SQL nos campos não altera a consulta.
@@ -186,6 +232,17 @@ SQL,
     ],
 ```
 
+**Explicando as linhas principais**
+
+| Linha | O que faz |
+|---|---|
+| `COUNT(*) AS qtd_pedidos` | Conta quantos pedidos existem em cada grupo. |
+| `SUM(p.quantidade * pr.preco) AS valor_total` | Soma o valor (quantidade × preço) de cada grupo. |
+| `GROUP BY p.status` | Agrupa os pedidos por situação, gerando uma linha para cada status. |
+| `'status' => [... 'filter_mode' => 'exact']` | A chave é igual ao apelido do `SELECT`. O filtro busca o valor exato da situação. |
+| `'summary' => ['sum']` | Mostra, no resumo, a soma dos pedidos e a soma do valor total. |
+| `'default_sort' => [... 'valor_total', 'desc']` | Começa pelas situações de maior valor. |
+
 Salve o arquivo e atualize a página inicial: o novo relatório já aparece na lista. Abra-o e confira o resultado esperado:
 
 | Situação | Pedidos | Valor total |
@@ -206,13 +263,12 @@ Ordenação, filtro, resumo, paginação e exportação para CSV já funcionam n
 | O que aparece | Causa provável | Como resolver |
 |---|---|---|
 | **"Não foi possível conectar ao banco de dados"** | MySQL desligado, usuário ou senha incorretos, ou banco inexistente. | Confira se o MySQL está iniciado no XAMPP e revise `config/database.php`. Verifique se o banco `sqlreport` existe no phpMyAdmin. |
-| **"A extensão PHP pdo_mysql não está habilitada"** | A extensão do PDO para MySQL está desativada. | No `php.ini`, remova o `;` da linha `extension=pdo_mysql` e reinicie o Apache. |
+| **A extensão PHP "pdo_mysql" não está habilitada** | A extensão do PDO para MySQL está desativada. | No `php.ini`, remova o `;` da linha `extension=pdo_mysql` e reinicie o Apache. |
 | **Erro de porta ao iniciar o MySQL ou o Apache** | Outro programa está usando a porta (3306 ou 80). | Feche o programa que usa a porta ou mude a porta no XAMPP. Se mudar a do MySQL (por exemplo, para 3307), altere `'port'` em `config/database.php`. |
 | **"Relatório não encontrado"** | O identificador na URL não existe em `config/reports.php`. | Confira se o nome em `?report=vendas` é idêntico à chave do relatório (maiúsculas e minúsculas contam). |
-| **"Erro ao executar a consulta do relatório"** | Tabela inexistente, `;` no final do SQL ou coluna em `columns` que não existe no `SELECT`. | Rode o `SELECT` no phpMyAdmin para testar. Remova o ponto e vírgula. Confira se cada chave de `columns` é igual ao apelido do `SELECT`. |
+| **"Erro ao executar a consulta do relatório"** | Tabela inexistente (o `database.sql` não foi importado), `;` no final do SQL ou coluna em `columns` que não existe no `SELECT`. | Refaça o Passo 1 (importação). Se já importou, rode o `SELECT` no phpMyAdmin, remova o ponto e vírgula e confira se cada chave de `columns` é igual ao apelido do `SELECT`. |
 | **Mensagem começando com "Relatório 'nome': ..."** | A configuração do relatório tem um valor inválido (por exemplo, um `type` que não existe). | Leia a mensagem: ela diz qual campo corrigir. |
-| **Página em branco** | Erro de sintaxe em `config/reports.php`, geralmente vírgula ou colchete faltando. | Verifique se há vírgula entre um relatório e outro e se o arquivo termina em `];`. Veja o log em `xampp/apache/logs/error.log`. |
-| **Tabelas vazias nos relatórios** | O arquivo `database.sql` não foi importado. | Refaça o Passo 1. |
+| **"Erro inesperado"** (ou página em branco) | Erro de sintaxe em `config/reports.php`, geralmente vírgula ou colchete faltando. | Verifique se há vírgula entre um relatório e outro e se o arquivo termina em `];`. Mude `SQLREPORT_DEBUG` para `true` em `public/index.php` para ver a mensagem. Veja também o log em `xampp/apache/logs/error.log`. |
 | **Acentos estranhos (Ã©, Ã§)** | O banco foi criado sem `utf8mb4`. | Reimporte o `database.sql`, que já cria o banco com a codificação correta. |
 | **"Nenhum registro encontrado"** | Os filtros estão restringindo demais. | Clique em **Limpar**. |
 
