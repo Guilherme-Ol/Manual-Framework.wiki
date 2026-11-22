@@ -1,4 +1,4 @@
-## Instalação e Setup
+## Requisitos e Instalação
 # Introdução
 Esta seção apresenta os requisitos e as etapas necessárias para instalar e preparar o ambiente de desenvolvimento do SQLReport Framework.
 O framework foi desenvolvido em PHP e utiliza o banco de dados MySQL para executar consultas SQL e gerar relatórios automaticamente.
