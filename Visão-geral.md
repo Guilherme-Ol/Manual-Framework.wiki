@@ -56,7 +56,7 @@ Para utilizar o SQLReport Framework, recomenda-se possuir conhecimentos básicos
 - **PDO:** noções de conexão com bancos de dados e consultas parametrizadas.
 - **HTML:** noções de como os resultados são apresentados em páginas web.
 
-Também é necessário possuir um ambiente de desenvolvimento com **PHP 7.4 ou superior** (recomendado 8.x) com a extensão `pdo_mysql`, servidor Apache e acesso a um banco de dados MySQL configurado. Consulte a seção [Requisitos e Instalação](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Requisitos-e-Instala%C3%A7%C3%A3o) para preparar o ambiente.
+Também é necessário possuir um ambiente de desenvolvimento com **PHP 7.4 ou superior** (recomendado 8.x) com a extensão `pdo_mysql`, servidor Apache e acesso a um banco de dados MySQL configurado. Consulte a seção Consulte a seção [[Requisitos e Instalação]] para preparar o ambiente. 
 
 ## 1.6 - Quais são os benefícios esperados?
 
