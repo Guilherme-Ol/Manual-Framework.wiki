@@ -4,7 +4,7 @@ Framework para Geração Automática de Relatórios a partir de Consultas SQL
 
 Bem vindo ao manual do SQLReport Framework 
 
-Este projeto tem como objetivo desenvolver um framework em PHP para automatizar a geração de relatórios a partir de consultas SQL executadas em bancos de dados MySQL. 
+Este projeto tem como objetivo automatizar a geração de relatórios a partir de consultas SQL executadas em bancos de dados MySQL. 
 
 A proposta é simplificar o trabalho dos desenvolvedores, permitindo que diferentes relatórios sejam criados por meio de configurações específicas, sem a necessidade de implementar manualmente toda a lógica de geração para cada novo relatório. 
 
