@@ -144,4 +144,6 @@ Os resultados são formatados (números, datas e valores monetários) e apresent
 
 Essa organização permite que diferentes relatórios utilizem o mesmo fluxo de funcionamento, modificando apenas suas configurações.
 
-[[voltar | home]]
+[[voltar | home]] 
+
+[[Próximo passo | Requisitos e Instalação]]
