@@ -164,4 +164,6 @@ Após concluir a instalação e a configuração do ambiente, o desenvolvedor es
 
 Recomendamos consultar a próxima seção do manual, [4 - Tutorial prático](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Tutorial-pr%C3%A1tico), que apresenta um passo a passo sobre a configuração da conexão com o banco de dados e a criação de relatórios. Em caso de problemas durante a instalação, consulte também a tabela de erros comuns do tutorial (seção 4.6).
 
-[[voltar | home]]
+[[voltar | home]] 
+
+[[Próximo passo | Tutorial prático]]
