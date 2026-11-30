@@ -15,7 +15,7 @@ Antes de iniciar a instalação, é necessário possuir os seguintes programas:
 - **PHP:** linguagem utilizada no desenvolvimento do framework. É necessário **PHP 7.4 ou superior** (recomendado 8.x), com a extensão `pdo_mysql` habilitada.
 - **MySQL:** sistema de gerenciamento de banco de dados utilizado para armazenar as informações.
 - **Servidor local:** Apache, para executar o projeto localmente.
-- **Git:** ferramenta utilizada para baixar o projeto do GitHub.
+- **Git (opcional):** ferramenta para clonar o repositório. Também é possível baixar o projeto direto pelo navegador, sem o Git.
 - **Editor de código:** recomendamos o Visual Studio Code para visualizar e editar os arquivos.
 
 > **Recomendação:** para facilitar a configuração, você pode utilizar o **XAMPP**, que disponibiliza PHP, Apache e MySQL em um único pacote. As versões atuais do XAMPP já atendem ao requisito de versão do PHP.
@@ -28,9 +28,9 @@ Acesse o site oficial do XAMPP e faça o download da versão compatível com o s
 
 Site: https://www.apachefriends.org/
 
-### Passo 2 — Instalar o Git
+### Passo 2 — Instalar o Git (opcional)
 
-Acesse o site oficial do Git, baixe o instalador e conclua a instalação.
+O Git só é necessário se você preferir clonar o repositório. Para isso, acesse o site oficial do Git, baixe o instalador e conclua a instalação.
 
 Site: https://git-scm.com/
 
@@ -42,9 +42,7 @@ Site: https://code.visualstudio.com/
 
 ## 3.3 - Baixando o projeto
 
-Com as ferramentas instaladas, podemos baixar o projeto diretamente do GitHub.
-
-Para que o Apache consiga executar o projeto, ele precisa ficar dentro da pasta **htdocs** do XAMPP. Por isso, o download deve ser feito diretamente nela:
+O projeto está disponível no repositório do GitHub como um arquivo compactado, o `SQLReport.zip`. Para que o Apache consiga executá-lo, ele precisa ficar dentro da pasta **htdocs** do XAMPP:
 
 | Sistema operacional | Pasta htdocs padrão |
 |---|---|
@@ -52,29 +50,33 @@ Para que o Apache consiga executar o projeto, ele precisa ficar dentro da pasta 
 | Linux | `/opt/lampp/htdocs` |
 | macOS | `/Applications/XAMPP/xamppfiles/htdocs` |
 
-**Passo 1:** Abra o terminal do computador.
+**Passo 1:** Acesse a página do arquivo no GitHub:
 
-**Passo 2:** Acesse a pasta `htdocs` do XAMPP. Exemplo no Windows:
-
-```bash
-cd C:\xampp\htdocs
+```text
+https://github.com/Guilherme-Ol/Manual-Framework/blob/main/SQLReport.zip
 ```
 
-**Passo 3:** Execute o comando abaixo:
+**Passo 2:** Clique em **Download raw file** (ícone de download) para baixar o arquivo. Se preferir, use o link direto de download:
 
-```bash
-git clone https://github.com/Guilherme-Ol/Manual-Framework.git
+```text
+https://github.com/Guilherme-Ol/Manual-Framework/raw/refs/heads/main/SQLReport.zip
 ```
 
-**Passo 4:** Entre na pasta do projeto:
+**Passo 3:** Extraia o arquivo **dentro da pasta `htdocs`**. No Windows, clique com o botão direito no arquivo, escolha **Extrair tudo...** e, no campo de destino, **apague o final `\SQLReport` e deixe apenas `C:\xampp\htdocs`**. O zip já contém a pasta `SQLReport`, então, se o destino terminar em `\SQLReport`, ela ficará repetida.
 
-```bash
-cd Manual-Framework
+**Passo 4:** Confira se a estrutura ficou assim:
+
+```text
+C:\xampp\htdocs\SQLReport\
+├── config\
+├── database\
+├── public\
+└── src\
 ```
 
-Pronto! Os arquivos do repositório estarão disponíveis no computador. O código do framework fica na pasta `SQLReport`.
+O arquivo `C:\xampp\htdocs\SQLReport\public\index.php` deve existir. Se aparecer `SQLReport\SQLReport`, mova a pasta de dentro para `htdocs`.
 
-> **Dica:** se você baixou o projeto em outro local, basta mover a pasta `Manual-Framework` para dentro de `htdocs`.
+> **Dica:** se preferir usar o Git, execute `git clone https://github.com/Guilherme-Ol/Manual-Framework.git` dentro de `htdocs`. O repositório traz o `SQLReport.zip`, que ainda precisa ser extraído. Nesse caso, o endereço de acesso passa a incluir a pasta `Manual-Framework` (por exemplo, `http://localhost/Manual-Framework/SQLReport/public/`).
 
 ## 3.4 - Preparando o ambiente
 
@@ -108,9 +110,9 @@ Como o SQLReport Framework utiliza o MySQL, é necessário possuir um banco de d
 http://localhost/phpmyadmin
 ```
 
-**Passo 2:** Importe o banco de exemplo. No phpMyAdmin, clique na aba **Importar**, escolha o arquivo `SQLReport/database/database.sql` do projeto e clique em **Importar** (no fim da página). Isso cria o banco `sqlreport` com as tabelas `clientes`, `produtos` e `pedidos` e alguns dados de exemplo.
+**Passo 2:** Importe o banco de exemplo. No phpMyAdmin, clique na aba **Importar**, escolha o arquivo `database/database.sql` dentro da pasta `SQLReport` (por exemplo, `C:\xampp\htdocs\SQLReport\database\database.sql`) e clique em **Importar** (no fim da página). Isso cria o banco `sqlreport` com as tabelas `clientes`, `produtos` e `pedidos` e alguns dados de exemplo.
 
-**Passo 3:** Confira os dados de conexão. Abra o arquivo `SQLReport/config/database.php` no Visual Studio Code e utilize as informações correspondentes ao seu ambiente:
+**Passo 3:** Confira os dados de conexão. Abra o arquivo `config/database.php`, dentro da pasta `SQLReport`, no Visual Studio Code e utilize as informações correspondentes ao seu ambiente:
 
 | Campo | Valor no XAMPP padrão |
 |---|---|
@@ -128,18 +130,18 @@ Depois de concluir as configurações, podemos executar o projeto.
 
 **Passo 1:** Certifique-se de que o Apache e o MySQL estejam iniciados.
 
-**Passo 2:** Confirme que a pasta do projeto está dentro do diretório `htdocs` do XAMPP.
+**Passo 2:** Confirme que a pasta `SQLReport` está dentro do diretório `htdocs` do XAMPP.
 
 **Passo 3:** Abra o navegador e acesse:
 
 ```text
-http://localhost/Manual-Framework/SQLReport/
+http://localhost/SQLReport/
 ```
 
 Esse endereço redireciona automaticamente para o arquivo de entrada do framework, o `public/index.php`. Se preferir, acesse-o diretamente:
 
 ```text
-http://localhost/Manual-Framework/SQLReport/public/
+http://localhost/SQLReport/public/
 ```
 
 Você verá a página inicial com a lista de relatórios disponíveis (Vendas, Clientes e Produtos).
@@ -149,7 +151,7 @@ Você verá a página inicial com a lista de relatórios disponíveis (Vendas, C
 Para confirmar que o ambiente está funcionando corretamente, verifique os seguintes pontos:
 
 - O Apache e o MySQL estão iniciados no painel do XAMPP;
-- O projeto foi baixado corretamente e está dentro de `htdocs`;
+- A pasta `SQLReport` foi extraída dentro de `htdocs` (o arquivo `SQLReport\public\index.php` existe);
 - O banco `sqlreport` foi importado e aparece no phpMyAdmin;
 - O navegador abre a página inicial do framework, com a lista de relatórios;
 - Ao abrir o **Relatório de Vendas**, a tabela aparece com dados (25 registros, em 3 páginas). Esse teste confirma que a conexão PDO com o MySQL está correta, pois a página inicial apenas lista os relatórios e não acessa o banco de dados.
@@ -160,6 +162,6 @@ Se todos os itens estiverem funcionando, o ambiente estará preparado para utili
 
 Após concluir a instalação e a configuração do ambiente, o desenvolvedor estará pronto para conhecer e utilizar as funcionalidades do SQLReport Framework.
 
-Recomendamos consultar a próxima seção do manual, [[Tutorial prático]], que apresenta um passo a passo sobre a configuração da conexão com o banco de dados e a criação de relatórios. Em caso de problemas durante a instalação, consulte também a tabela de erros comuns do tutorial (seção 4.6).
+Recomendamos consultar a próxima seção do manual, [4 - Tutorial prático](https://github.com/Guilherme-Ol/Manual-Framework/wiki/Tutorial-pr%C3%A1tico), que apresenta um passo a passo sobre a configuração da conexão com o banco de dados e a criação de relatórios. Em caso de problemas durante a instalação, consulte também a tabela de erros comuns do tutorial (seção 4.6).
 
 [[voltar | home]]
