@@ -66,4 +66,5 @@ Além disso, a reutilização dos componentes permite desenvolver relatórios co
 
 Dessa forma, o SQLReport Framework busca oferecer uma solução prática e reutilizável para desenvolvedores que precisam gerar relatórios em aplicações PHP conectadas a bancos de dados MySQL.
 
-[[voltar | home]] [[Próximo | Arquitetura]]
+[[voltar | home]] 
+[[Próximo passo | Arquitetura]]
