@@ -138,13 +138,13 @@ SQL,
 Com Apache e MySQL ligados, acesse (ajuste o caminho se a sua pasta for diferente):
 
 ```
-http://localhost/Manual-Framework/SQLReport/public/
+http://localhost/SQLReport/public/
 ```
 
 Você verá a lista de relatórios. Clique em **Relatório de Vendas** ou vá direto para:
 
 ```
-http://localhost/Manual-Framework/SQLReport/public/?report=vendas
+http://localhost/SQLReport/public/?report=vendas
 ```
 
 **Resultado esperado:** uma tabela com os pedidos, mais recentes primeiro, 10 por página (3 páginas no total, 25 registros), datas no formato `20/11/2025` e valores como `R$ 3.499,90`. No fim da página, o **Resumo** mostra, entre outros, a contagem de 25 pedidos e a soma do Total de **R$ 28.157,90**.
@@ -220,13 +220,14 @@ Ordenação, filtro, resumo, paginação e exportação para CSV já funcionam n
 
 | O que aparece | Causa provável | Como resolver |
 |---|---|---|
+| **"Not Found – The requested URL was not found on this server"** (página do Apache) | A pasta do projeto não está em `htdocs` ou o endereço não corresponde ao caminho (um erro comum é a pasta ficar repetida: `SQLReport\SQLReport`). | Confira se existe `C:\xampp\htdocs\SQLReport\public\index.php` e acesse `http://localhost/SQLReport/public/`. Se a pasta estiver repetida, mova a de dentro para `htdocs`. |
 | **"Não foi possível conectar ao banco de dados"** | MySQL desligado, usuário ou senha incorretos, ou banco inexistente. | Confira se o MySQL está iniciado no XAMPP e revise `config/database.php`. Verifique se o banco `sqlreport` existe no phpMyAdmin. |
 | **A extensão PHP "pdo_mysql" não está habilitada** | A extensão do PDO para MySQL está desativada. | No `php.ini`, remova o `;` da linha `extension=pdo_mysql` e reinicie o Apache. |
 | **Erro de porta ao iniciar o MySQL ou o Apache** | Outro programa está usando a porta (3306 ou 80). | Feche o programa que usa a porta ou mude a porta no XAMPP. Se mudar a do MySQL (por exemplo, para 3307), altere `'port'` em `config/database.php`. |
 | **"Relatório não encontrado"** | O identificador na URL não existe em `config/reports.php`. | Confira se o nome em `?report=vendas` é idêntico à chave do relatório (maiúsculas e minúsculas contam). |
 | **"Erro ao executar a consulta do relatório"** | Tabela inexistente (o `database.sql` não foi importado), `;` no final do SQL ou coluna em `columns` que não existe no `SELECT`. | Refaça o Passo 1 (importação). Se já importou, rode o `SELECT` no phpMyAdmin, remova o ponto e vírgula e confira se cada chave de `columns` é igual ao apelido do `SELECT`. |
 | **Mensagem começando com "Relatório 'nome': ..."** | A configuração do relatório tem um valor inválido (por exemplo, um `type` que não existe). | Leia a mensagem: ela diz qual campo corrigir. |
-| **"Erro inesperado"** (ou página em branco) | Erro de sintaxe em `config/reports.php`, geralmente vírgula ou colchete faltando. | Verifique se há vírgula entre um relatório e outro e se o arquivo termina em `];`. Mude `SQLREPORT_DEBUG` para `true` em `public/index.php` para ver a mensagem. Veja também o log em `xampp/apache/logs/error.log`. |
+| **"Erro inesperado"** (ou página em branco) | Erro de sintaxe em `config/reports.php`, geralmente vírgula ou colchete faltando. | Verifique se há vírgula entre um relatório e outro e se o arquivo termina em `];`. Mude `SQLREPORT_DEBUG` para `true` em `public/index.php` para ver a mensagem. Consulte também os logs de erro: do PHP (no XAMPP costuma ficar em `xampp/php/logs/php_error_log`) e do Apache (`xampp/apache/logs/error.log`). |
 | **Acentos estranhos (Ã©, Ã§)** | O banco foi criado sem `utf8mb4`. | Reimporte o `database.sql`, que já cria o banco com a codificação correta. |
 | **"Nenhum registro encontrado"** | Os filtros estão restringindo demais. | Clique em **Limpar**. |
 
