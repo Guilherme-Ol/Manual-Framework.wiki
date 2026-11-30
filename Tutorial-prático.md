@@ -235,4 +235,6 @@ Ordenação, filtro, resumo, paginação e exportação para CSV já funcionam n
 
 ---
 
-[[voltar | home]]
+[[voltar | home]] 
+
+[[Próximo passo | Análise crítica]]
